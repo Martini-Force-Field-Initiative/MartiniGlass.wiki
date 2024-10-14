@@ -31,6 +31,21 @@ The vmd settings in each system should then be something like
 elastic network specific molecule in the second. Play around to your heart's content. Either way, you should 
 now be able to see your protein as a joined-up molecule rather than a series of spheres.
 
+If you want to automate the loading, you can probably append this to `vis.vmd`:
+
+```
+mol new vis.gro type gro first 0 last -1 step 1
+mol addfile vis.xtc type xtc first 0 last -1 step 1 waitfor all molid 1
+
+cg_bonds -top go.top
+mol modstyle 0 1 Bonds 0.300000 52.000000
+mol modcolor 0 1 ColorID 16
+mol modmaterial 0 1 AOChalky
+
+```
+
+assuming the trajectory you're looking at is from a structure and trajectory file called `vis.gro` and `vis.xtc` respectively
+
 ## Gō networks
 
 Seeing your Gō network works in much the same way as seeing an elastic network. 
