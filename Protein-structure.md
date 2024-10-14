@@ -37,7 +37,7 @@ If you want to automate the loading, you can probably append this to `vis.vmd`:
 mol new vis.gro type gro first 0 last -1 step 1
 mol addfile vis.xtc type xtc first 0 last -1 step 1 waitfor all molid 1
 
-cg_bonds -top go.top
+cg_bonds -top elastic.top
 mol modstyle 0 1 Bonds 0.300000 52.000000
 mol modcolor 0 1 ColorID 16
 mol modmaterial 0 1 AOChalky
