@@ -21,7 +21,7 @@ get written to a separate text file for noting in case they're of interest to yo
 So in summary, there's no straightforward way to visualise your elastic network like I show in the
 picture at the top. However, should you still want it, here's a hack:
 
-1) run `MartiniGlass` with `-el` and `-ef` for your system
+1) run `MartiniGlass -p topol.top -el -ef 500` (replacing `-ef 500` with whatever your system requires)
 2) load your system in vmd as described above to see the direct bonded network of your system
 3) load your system a second time into vmd
 4) run `cg_bonds -top en.top` on your new molecule, to now see the elastic network.
@@ -31,7 +31,7 @@ The vmd settings in each system should then be something like
 elastic network specific molecule in the second. Play around to your heart's content. Either way, you should 
 now be able to see your protein as a joined-up molecule rather than a series of spheres.
 
-If you want to automate the loading, you can probably append this to `vis.vmd`:
+If you want to automate the loading, you can (probably) append this to `vis.vmd`:
 
 ```
 mol new vis.gro type gro first 0 last -1 step 1
@@ -56,3 +56,19 @@ By default, it's assumed the file will be called `go_nbparams.itp` as per the
 latest version of martinize2, where the Gō parameters are calculated internally.
 If you're using a different version of the Gō model where this file is called something
 different, you can specify that with the `-gf` flag
+
+
+## Seeing all the network bonds
+
+If you have too many network bonds to be loaded through an itp, we can use a workaround. If you run:
+
+`martiniglass -p topol.top -el -ef 700 -f system.gro -cyl`
+
+then in addition to all the usual files and error handling MartiniGlass usually writes, a file called network_cylinders.tcl will be written.
+The additional tcl file contains a series of commands to instruct vmd to simply draw cylinders between points in space, which have been determined by the input coordinate file and the elastic network analysis. The 'bonds' for the whole system are contained in one file. After loading your system into vmd, you can run:
+
+`source network_cylinders.tcl`
+
+in the vmd command line, and the network bonds of your system should appear. 
+
+The drawback of this method is that it is not trajectory compatible: your "bonds" are drawn once, and if the system is moved, then they do not move with it (unlike in the topology based methods described above). This method can therefore be advantageous for visualising an input topology to check if there are overly constrained regions/domains that shouldn't be, but can't be used to visualise network bonds along with the trajectory.
