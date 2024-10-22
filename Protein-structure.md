@@ -21,10 +21,10 @@ get written to a separate text file for noting in case they're of interest to yo
 So in summary, there's no straightforward way to visualise your elastic network like I show in the
 picture at the top. However, should you still want it, here's a hack:
 
-1) run `MartiniGlass -p topol.top -el -ef 500` (replacing `-ef 500` with whatever your system requires)
-2) load your system in vmd as described above to see the direct bonded network of your system
-3) load your system a second time into vmd
-4) run `cg_bonds -top en.top` on your new molecule, to now see the elastic network.
+1) run `MartiniGlass -p topol.top -el -ef 500 -vf` (replacing `-ef 500` with whatever your system requires)
+2) load your system in vmd as described above to see the direct bonded network of your system, e.g. `vmd system.gro traj.xtc -e vis.vmd`
+3) load your system a second time into vmd. This is done through the vmd menu: File -> New Molecule -> load system.gro into a new molecule, then load traj.xtc into the new molecule.
+4) run `cg_bonds -top en.top` in the vmd command line to now see the elastic network topology in the new molecule.
 
 The vmd settings in each system should then be something like
 `not resname ION` for the whole protein in the first molecule, and `name BB and not resname protein` for the 
