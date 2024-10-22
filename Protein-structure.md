@@ -31,7 +31,7 @@ The vmd settings in each system should then be something like
 elastic network specific molecule in the second. Play around to your heart's content. Either way, you should 
 now be able to see your protein as a joined-up molecule rather than a series of spheres.
 
-If you want to automate the loading, you can (probably) append this to `vis.vmd`:
+If you want to automate the loading, you can (probably) append this to `vis.vmd` to automate steps 2-4 above:
 
 ```
 mol new vis.gro type gro first 0 last -1 step 1
