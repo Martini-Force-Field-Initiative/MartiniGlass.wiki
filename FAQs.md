@@ -21,3 +21,12 @@ atomsel : setbonds: Need one bondlist for each selected atom
 you likely have a discrepancy between your vis.top being read by cg_bonds-v6.tcl and 
 the .gro file of your system that you're actually trying to view in VMD. Ensure that 
 what's in one is in the other, then this should go away.
+
+Two situations I've seen this happen in are:
+
+1) You have a go model with virtual sites on the backbone, but
+ the pdb you load has been made without them. So the number of atoms in the itp/top files
+ are not the same as are actually in the pdb file that you load, so cg_bonds throws this error
+2) You've processed a large structure file to remove all solvent. MartiniGlass removes the "W"
+entry from the top file, but not any ions (maybe in future, feel free to make a PR). Make sure 
+you've removed the whole solvent index group from the top file, and then it should be fine.
